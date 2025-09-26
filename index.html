@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoMart's CCaaS Transformation Playbook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "corp-primary": "#005F73",
+              "corp-primary-light": "#0A9396",
+              "corp-secondary": "#EE9B00",
+              "corp-background": "#F8F9FA",
+              "corp-surface": "#FFFFFF",
+              "corp-text-primary": "#212529",
+              "corp-text-secondary": "#6C757D",
+              "corp-border": "#DEE2E6",
+              "corp-success": "#2A9D8F",
+              "corp-destructive": "#E76F51",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f8f9fa;
+        color: #212529;
+      }
+      .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 300px;
+        max-height: 400px;
+      }
+      @media (min-width: 768px) {
+        .chart-container {
+          height: 350px;
+        }
+      }
+      .gemini-output {
+        white-space: pre-wrap;
+        line-height: 1.7;
+        color: #6c757d;
+      }
+      .loader-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 80px;
+      }
+      .loader {
+        border: 4px solid #dee2e6;
+        border-top: 4px solid #005f73;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      .typing-cursor {
+        display: inline-block;
+        width: 8px;
+        height: 1.2em;
+        background-color: #6c757d;
+        animation: blink 0.7s infinite;
+        margin-left: 2px;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+      .tab-button.active {
+        border-bottom-color: #005f73;
+        color: #005f73;
+        font-weight: 600;
+      }
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out;
+      }
+      .fade-in-up {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+      }
+      .fade-in-up.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .tab-pane {
+        transition: opacity 0.4s ease-in-out;
+      }
+    </style>
+  </head>
+  <body class="bg-corp-background">
+    <div class="container max-w-6xl mx-auto p-4 md:p-8">
+      <header class="text-center mb-16 fade-in-up py-14">
+        <h1 class="text-4xl md:text-5xl font-bold text-corp-primary mb-2">
+          EcoMart's Transformation Playbook
+        </h1>
+        <p class="text-lg md:text-xl text-corp-text-secondary">
+          A Strategic Partnership for Next-Generation Customer Service
+        </p>
+      </header>
+
+      <section id="challenge" class="mb-16">
+        <h2
+          class="text-3xl font-bold text-center mb-8 text-corp-text-primary fade-in-up"
+        >
+          The EcoMart Challenge
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div
+            class="bg-corp-surface p-6 rounded-xl shadow-sm border border-corp-border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg fade-in-up"
+          >
+            <h3 class="text-xl font-semibold text-corp-primary mb-3">
+              The Scenario
+            </h3>
+            <p class="text-corp-text-secondary">
+              EcoMart, a rapidly growing e-commerce company specializing in
+              eco-friendly products, was facing significant challenges in
+              managing its customer service operations. Their in-house contact
+              center was struggling to keep up with growth, leading to clear
+              signs of operational strain.
+            </p>
+          </div>
+          <div
+            class="bg-corp-surface p-6 rounded-xl shadow-sm border border-corp-border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg fade-in-up"
+            style="transition-delay: 100ms"
+          >
+            <h3 class="text-xl font-semibold text-corp-destructive mb-3">
+              The Problem Statement
+            </h3>
+            <p class="text-corp-text-secondary">
+              Longer wait times, higher abandonment rates, and decreased
+              customer satisfaction necessitated a transition to a modern CCaaS
+              solution. EcoMart required a platform that offered scalability,
+              advanced analytics, multichannel support, and seamless integration
+              with their existing CRM system.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="resolutions"
+        class="mb-16 bg-corp-surface p-6 md:p-8 rounded-xl shadow-sm border border-corp-border fade-in-up"
+      >
+        <h2 class="text-3xl font-bold text-center mb-2 text-corp-text-primary">
+          Strategic Resolutions & Modern Approach
+        </h2>
+        <p class="text-center max-w-3xl mx-auto mb-8 text-corp-text-secondary">
+          Leveraging Sprinklr Service, we can address EcoMart's core challenges
+          not just by replacing technology, but by reimagining their customer
+          service strategy with a modern, AI-first approach.
+        </p>
+        <div class="space-y-4">
+          <div
+            class="accordion-item bg-corp-background border border-corp-border rounded-lg transition-shadow duration-300 hover:shadow-md"
+          >
+            <button
+              class="accordion-header w-full flex justify-between items-center text-left p-4"
+            >
+              <span class="text-lg font-semibold text-corp-primary"
+                >Tackling Wait Times & Abandonment Rates</span
+              >
+              <svg
+                class="w-6 h-6 transform transition-transform duration-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                ></path>
+              </svg>
+            </button>
+            <div class="accordion-content px-4 pb-14">
+              <p class="text-corp-text-secondary mb-4">
+                The key is to deflect and automate low-complexity inquiries
+                while empowering agents to handle high-value conversations more
+                efficiently.
+              </p>
+              <ul
+                class="list-disc list-inside space-y-2 text-corp-text-secondary"
+              >
+                <li>
+                  <strong>AI-Powered Chatbots:</strong> Implement conversational
+                  bots on the website and messaging apps to instantly handle
+                  common queries like "Where is my order?" or "What is your
+                  return policy?", deflecting up to 40% of routine inquiries
+                  from the live agent queue.
+                </li>
+                <li>
+                  <strong>Intelligent Routing (IVR Deflection):</strong> For
+                  voice channels, deploy an intelligent IVR that offers
+                  customers self-service options (e.g., "Press 1 to track a
+                  package") or the choice to switch to a digital channel like
+                  chat or SMS, reducing queue length.
+                </li>
+                <li>
+                  <strong>Unified Agent Desktop:</strong> By integrating the CRM
+                  and order management systems directly into the Sprinklr
+                  console, we eliminate "swivel-chair" delays, reducing Average
+                  Handle Time (AHT) by an estimated 15-20%.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div
+            class="accordion-item bg-corp-background border border-corp-border rounded-lg transition-shadow duration-300 hover:shadow-md"
+          >
+            <button
+              class="accordion-header w-full flex justify-between items-center text-left p-4"
+            >
+              <span class="text-lg font-semibold text-corp-primary"
+                >Boosting Customer Satisfaction (CSAT)</span
+              >
+              <svg
+                class="w-6 h-6 transform transition-transform duration-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                ></path>
+              </svg>
+            </button>
+            <div class="accordion-content px-4 pb-14">
+              <p class="text-corp-text-secondary mb-4">
+                Improving CSAT requires a shift from reactive problem-solving to
+                proactive, personalized engagement. Sprinklr's unified platform
+                is the cornerstone of this strategy.
+              </p>
+              <ul
+                class="list-disc list-inside space-y-2 text-corp-text-secondary"
+              >
+                <li>
+                  <strong>360-Degree Customer View:</strong> When an agent
+                  receives a call or chat, they see the customer's entire
+                  interaction history across all channels, along with their
+                  order data from the CRM. This allows for personalized
+                  conversations without asking repetitive questions.
+                </li>
+                <li>
+                  <strong>AI-Powered Agent Assist:</strong> Provide real-time
+                  assistance to agents with AI-suggested responses and knowledge
+                  base articles directly within the conversation window,
+                  ensuring consistent, accurate information and boosting First
+                  Contact Resolution (FCR).
+                </li>
+                <li>
+                  <strong>Proactive Engagement:</strong> Use Sprinklr's
+                  listening capabilities to identify customers expressing
+                  frustration on social media and proactively create a support
+                  case, turning a negative public experience into a positive
+                  private resolution.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div
+            class="accordion-item bg-corp-background border border-corp-border rounded-lg transition-shadow duration-300 hover:shadow-md"
+          >
+            <button
+              class="accordion-header w-full flex justify-between items-center text-left p-4"
+            >
+              <span class="text-lg font-semibold text-corp-primary"
+                >Ensuring Scalability & Future-Proofing</span
+              >
+              <svg
+                class="w-6 h-6 transform transition-transform duration-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                ></path>
+              </svg>
+            </button>
+            <div class="accordion-content px-4 pb-10">
+              <p class="text-corp-text-secondary mb-4">
+                EcoMart's growth requires a solution that can scale on demand
+                and provide insights to guide future business decisions.
+              </p>
+              <ul
+                class="list-disc list-inside space-y-2 text-corp-text-secondary"
+              >
+                <li>
+                  <strong>Cloud-Native Architecture:</strong> Sprinklr's CCaaS
+                  model allows EcoMart to easily add or remove agent licenses
+                  based on seasonal demand (e.g., holiday peaks) without
+                  infrastructure constraints.
+                </li>
+                <li>
+                  <strong>Advanced Analytics & Reporting:</strong> Move beyond
+                  simple metrics. Use Sprinklr's AI to analyze conversation
+                  transcripts and identify emerging product issues or customer
+                  trends. This data can inform product development and marketing
+                  strategies.
+                </li>
+                <li>
+                  <strong>Unified Channel Management:</strong> As new customer
+                  channels emerge (e.g., new social platforms), Sprinklr's
+                  unified platform allows for their rapid integration,
+                  future-proofing EcoMart's customer engagement strategy without
+                  adding disparate systems.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="solution-features" class="mb-16 fade-in-up">
+        <h2 class="text-3xl font-bold text-center mb-4 text-corp-text-primary">
+          The Platform: Core Features of Sprinklr Service
+        </h2>
+        <p class="text-center max-w-3xl mx-auto mb-8 text-corp-text-secondary">
+          To address its challenges, EcoMart is leveraging Sprinklr Service, a
+          unified CCaaS platform designed to transform the customer experience.
+          Here are the core features driving the change:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div
+            class="bg-corp-surface p-6 rounded-xl shadow-sm border border-corp-border text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+          >
+            <div class="text-4xl mb-4">📈</div>
+            <h3 class="text-xl font-semibold text-corp-primary mb-2">
+              AI-Powered Analytics
+            </h3>
+            <p class="text-corp-text-secondary text-sm">
+              Gain deep, actionable insights from every conversation to
+              understand customer sentiment, identify trends, and improve agent
+              performance.
+            </p>
+          </div>
+          <div
+            class="bg-corp-surface p-6 rounded-xl shadow-sm border border-corp-border text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+          >
+            <div class="text-4xl mb-4">💬</div>
+            <h3 class="text-xl font-semibold text-corp-primary mb-2">
+              Unified Multichannel Support
+            </h3>
+            <p class="text-corp-text-secondary text-sm">
+              Engage customers seamlessly across 30+ channels—including voice,
+              email, chat, and social media—all from a single, consistent agent
+              desktop.
+            </p>
+          </div>
+          <div
+            class="bg-corp-surface p-6 rounded-xl shadow-sm border border-corp-border text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+          >
+            <div class="text-4xl mb-4">🔗</div>
+            <h3 class="text-xl font-semibold text-corp-primary mb-2">
+              Seamless CRM Integration
+            </h3>
+            <p class="text-corp-text-secondary text-sm">
+              Provide agents with a true 360-degree customer view by connecting
+              natively with existing CRM systems, surfacing order history and
+              contact details.
+            </p>
+          </div>
+          <div
+            class="bg-corp-surface p-6 rounded-xl shadow-sm border border-corp-border text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+          >
+            <div class="text-4xl mb-4">☁️</div>
+            <h3 class="text-xl font-semibold text-corp-primary mb-2">
+              Cloud-Native Scalability
+            </h3>
+            <p class="text-corp-text-secondary text-sm">
+              Effortlessly scale operations to manage high-volume inquiries and
+              seasonal peaks without compromising performance or reliability.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="consultants-corner"
+        class="mb-16 bg-corp-surface p-6 md:p-8 rounded-xl shadow-sm border border-corp-border fade-in-up"
+      >
+        <h2 class="text-3xl font-bold text-center mb-2 text-corp-text-primary">
+          The Consultant's Corner
+        </h2>
+        <p class="text-center max-w-3xl mx-auto mb-8 text-corp-text-secondary">
+          A successful Sprinklr implementation is a business transformation
+          project, not just a software installation. Our approach begins with a
+          deep, collaborative discovery process to ensure the technology
+          perfectly aligns with your strategic goals.
+        </p>
+
+        <div>
+          <div class="border-b border-corp-border">
+            <nav
+              id="tabs"
+              class="flex flex-wrap -mb-px text-center text-sm font-medium text-corp-text-secondary"
+              aria-label="Tabs"
+            >
+              <button
+                class="tab-button active inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-corp-primary transition-colors duration-300"
+                data-tab="tab1"
+              >
+                Information Gathering
+              </button>
+              <button
+                class="tab-button inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-corp-primary transition-colors duration-300"
+                data-tab="tab2"
+              >
+                Key Discovery Questions
+              </button>
+              <button
+                class="tab-button inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-corp-primary transition-colors duration-300"
+                data-tab="tab3"
+              >
+                Methodology
+              </button>
+              <button
+                class="tab-button inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-corp-primary transition-colors duration-300"
+                data-tab="tab4"
+              >
+                Validation & Sign-Off
+              </button>
+            </nav>
+          </div>
+
+          <div id="tab-content" class="pt-8">
+            <div id="tab1" class="tab-pane active">
+              <h3 class="text-xl font-semibold mb-4 text-corp-text-primary">
+                Pillar 1: Strategic & Operational Discovery
+              </h3>
+              <p class="text-corp-text-secondary mb-6">
+                To build a solution that delivers true business value, we must
+                first construct a 360-degree view of your organization. Our
+                discovery process is built on five interconnected pillars,
+                moving from high-level strategy to the technical details.
+              </p>
+              <div
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-center"
+              >
+                <div
+                  class="bg-corp-background border border-corp-border p-4 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                >
+                  <h4 class="font-bold text-corp-primary">
+                    Strategic Objectives
+                  </h4>
+                  <p class="text-sm text-corp-text-secondary">
+                    The "Why": Business Goals, ROI, KPIs, & Executive Vision
+                  </p>
+                </div>
+                <div
+                  class="bg-corp-background border border-corp-border p-4 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                >
+                  <h4 class="font-bold text-corp-primary">
+                    Operational Landscape
+                  </h4>
+                  <p class="text-sm text-corp-text-secondary">
+                    The "As-Is": Channels, Volumes, Team Structure, & Workflows
+                  </p>
+                </div>
+                <div
+                  class="bg-corp-background border border-corp-border p-4 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                >
+                  <h4 class="font-bold text-corp-primary">
+                    Technical Ecosystem
+                  </h4>
+                  <p class="text-sm text-corp-text-secondary">
+                    The "How": CRM, Telephony, APIs, & Authentication
+                  </p>
+                </div>
+                <div
+                  class="bg-corp-background border border-corp-border p-4 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                >
+                  <h4 class="font-bold text-corp-primary">People & Change</h4>
+                  <p class="text-sm text-corp-text-secondary">
+                    The "Who": Agent Experience, Supervisor Needs, & Training
+                  </p>
+                </div>
+                <div
+                  class="bg-corp-background border border-corp-border p-4 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                >
+                  <h4 class="font-bold text-corp-primary">
+                    Analytics & Reporting
+                  </h4>
+                  <p class="text-sm text-corp-text-secondary">
+                    The "What's Next": Current Reports & Future Insights
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div id="tab2" class="tab-pane hidden opacity-0">
+              <h3 class="text-xl font-semibold mb-4 text-corp-text-primary">
+                Pillar 2: Asking the Right Questions
+              </h3>
+              <p class="text-corp-text-secondary mb-6">
+                Our questions are designed to move beyond surface-level answers
+                and uncover the context behind your operations. We tailor our
+                inquiry to the audience to ensure we capture strategic,
+                operational, and technical perspectives.
+              </p>
+              <ul class="space-y-4">
+                <li>
+                  <strong class="text-corp-primary-light"
+                    >For Leadership (Strategic):</strong
+                  >
+                  "Looking ahead 12 months, what does a successful Sprinklr
+                  implementation look like for EcoMart? What key metric will
+                  have changed the most?"
+                </li>
+                <li>
+                  <strong class="text-corp-primary-light"
+                    >For Managers (Operational):</strong
+                  >
+                  "Can you walk us through the complete lifecycle of your most
+                  common customer inquiry, highlighting any points of friction
+                  or system limitations?"
+                </li>
+                <li>
+                  <strong class="text-corp-primary-light"
+                    >For IT Leads (Technical):</strong
+                  >
+                  "Regarding your CRM, which specific data objects—like Case or
+                  Order History—are essential for an agent to have at their
+                  fingertips to resolve an issue on first contact?"
+                </li>
+              </ul>
+            </div>
+            <div id="tab3" class="tab-pane hidden opacity-0">
+              <h3 class="text-xl font-semibold mb-4 text-corp-text-primary">
+                Pillar 3: A Blended Methodology for Requirement Gathering
+              </h3>
+              <p class="text-corp-text-secondary mb-6">
+                A one-size-fits-all approach to gathering requirements is
+                inefficient. We employ a blended, phased methodology, using the
+                most effective format for each stage of the discovery process to
+                maximize clarity and respect your team's time.
+              </p>
+              <div class="chart-container h-80 md:h-96">
+                <canvas id="requirementsChart"></canvas>
+              </div>
+            </div>
+            <div id="tab4" class="tab-pane hidden opacity-0">
+              <h3 class="text-xl font-semibold mb-4 text-corp-text-primary">
+                Pillar 4: Ensuring Accuracy Through Validation & Sign-Off
+              </h3>
+              <p class="text-corp-text-secondary mb-6">
+                Our framework is built on a cycle of documentation, validation,
+                and formal sign-off. This transparent process ensures complete
+                alignment and accountability, eliminating surprises and
+                guaranteeing the final solution meets your validated needs.
+              </p>
+              <div class="space-y-4">
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 h-10 w-10 rounded-full bg-corp-primary text-white flex items-center justify-center font-bold"
+                  >
+                    1
+                  </div>
+                  <div class="ml-4">
+                    <h4 class="font-semibold text-corp-text-primary">
+                      Document the Blueprint
+                    </h4>
+                    <p class="text-corp-text-secondary">
+                      All requirements are captured in a centralized Solution
+                      Blueprint, creating a single source of truth.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 h-10 w-10 rounded-full bg-corp-primary text-white flex items-center justify-center font-bold"
+                  >
+                    2
+                  </div>
+                  <div class="ml-4">
+                    <h4 class="font-semibold text-corp-text-primary">
+                      Validate & Refine
+                    </h4>
+                    <p class="text-corp-text-secondary">
+                      We "play back" our understanding in review sessions,
+                      allowing for immediate feedback and refinement.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 h-10 w-10 rounded-full bg-corp-success text-white flex items-center justify-center font-bold"
+                  >
+                    3
+                  </div>
+                  <div class="ml-4">
+                    <h4 class="font-semibold text-corp-text-primary">
+                      Milestone Sign-Off
+                    </h4>
+                    <p class="text-corp-text-secondary">
+                      Formal sign-off is required at key milestones (Discovery,
+                      UAT, Go-Live) to confirm alignment and approve next steps.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kpis" class="mb-12 fade-in-up">
+        <h2 class="text-3xl font-bold text-center mb-8 text-corp-text-primary">
+          Measuring Success: The Impact of Transformation
+        </h2>
+        <p class="text-center max-w-3xl mx-auto mb-8 text-corp-text-secondary">
+          The success of the Sprinklr Service implementation is measured by a
+          core set of KPIs that directly reflect improvements in customer
+          experience, agent efficiency, and operational excellence.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div
+            class="bg-corp-surface p-6 rounded-xl shadow-sm border border-corp-border lg:col-span-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+          >
+            <h3
+              class="text-2xl font-semibold text-center mb-4 text-corp-text-primary"
+            >
+              Core KPI Improvement: Before vs. After Sprinklr
+            </h3>
+            <p class="text-center text-corp-text-secondary mb-4">
+              Post-implementation data shows dramatic improvements across all
+              key metrics, validating the move to a modern CCaaS solution.
+            </p>
+            <div class="chart-container h-96 md:h-[450px] max-h-[500px]">
+              <canvas id="kpiImprovementChart"></canvas>
+            </div>
+            <div class="text-center mt-6">
+              <button
+                id="getKpiAnalysisBtn"
+                class="bg-corp-primary text-white font-bold py-2 px-6 rounded-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md disabled:opacity-50"
+              >
+                ✨ Get AI-Powered Analysis
+              </button>
+            </div>
+            <div
+              id="kpiAnalysisResult"
+              class="mt-6 p-4 bg-corp-background rounded-lg border border-corp-border min-h-[80px]"
+              style="display: none"
+            ></div>
+          </div>
+          <div
+            class="bg-corp-surface p-6 rounded-xl shadow-sm border border-corp-border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+          >
+            <h3
+              class="text-2xl font-semibold text-center mb-4 text-corp-text-primary"
+            >
+              Inquiry Volume by Channel
+            </h3>
+            <p class="text-center text-corp-text-secondary mb-4">
+              Understanding channel preference is key. Sprinklr's unified
+              platform allows EcoMart to meet customers where they are.
+            </p>
+            <div class="chart-container h-80 md:h-96">
+              <canvas id="channelVolumeChart"></canvas>
+            </div>
+          </div>
+          <div
+            class="bg-corp-surface p-6 rounded-xl shadow-sm border border-corp-border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+          >
+            <h3
+              class="text-2xl font-semibold text-center mb-4 text-corp-text-primary"
+            >
+              Contact Center Team Structure
+            </h3>
+            <p class="text-center text-corp-text-secondary mb-4">
+              A well-defined team structure with clear roles and
+              responsibilities is essential for efficient operations and
+              effective escalations.
+            </p>
+            <div class="chart-container h-80 md:h-96">
+              <canvas id="teamStructureChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="gemini-tools"
+        class="mb-12 bg-corp-surface p-8 rounded-xl shadow-sm border border-corp-border fade-in-up"
+      >
+        <h2 class="text-3xl font-bold text-center mb-8 text-corp-text-primary">
+          Interactive Tools: Agent Training Simulation
+        </h2>
+        <p class="text-center max-w-3xl mx-auto mb-8 text-corp-text-secondary">
+          Use the power of AI to generate realistic training scenarios. Select
+          an agent role and describe a customer issue to create a custom
+          role-playing script.
+        </p>
+        <div class="max-w-xl mx-auto">
+          <div class="mb-4">
+            <label
+              for="agentRole"
+              class="block text-sm font-bold mb-2 text-corp-text-primary"
+              >Agent Role:</label
+            >
+            <select
+              id="agentRole"
+              class="shadow-sm bg-corp-surface border border-corp-border text-corp-text-primary text-sm rounded-lg focus:ring-corp-primary focus:border-corp-primary block w-full p-2.5 transition-colors duration-300"
+            >
+              <option>Tier 1 Support Agent</option>
+              <option>Tier 2 Escalation Specialist</option>
+            </select>
+          </div>
+          <div class="mb-6">
+            <label
+              for="customerIssue"
+              class="block text-sm font-bold mb-2 text-corp-text-primary"
+              >Customer Issue:</label
+            >
+            <input
+              type="text"
+              id="customerIssue"
+              placeholder="e.g., 'My package arrived damaged'"
+              class="shadow-sm bg-corp-surface border border-corp-border text-corp-text-primary text-sm rounded-lg focus:ring-corp-primary focus:border-corp-primary block w-full p-2.5 transition-colors duration-300"
+            />
+          </div>
+          <div class="text-center">
+            <button
+              id="getTrainingScenarioBtn"
+              class="bg-corp-success text-white font-bold py-2 px-6 rounded-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md disabled:opacity-50"
+            >
+              ✨ Generate Training Scenario
+            </button>
+          </div>
+        </div>
+        <div
+          id="trainingScenarioResult"
+          class="mt-8 p-4 bg-corp-background rounded-lg border-corp-border min-h-[80px]"
+          style="display: none"
+        ></div>
+      </section>
+
+      <footer
+        class="text-center mt-12 py-6 border-t border-corp-border fade-in-up"
+      >
+        <p class="text-corp-text-secondary">
+          This interactive playbook illustrates a strategic approach to CCaaS
+          implementation for enhanced customer service operations at EcoMart.
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const CHART_COLORS = {
+          bar: ["#005F73", "#0A9396", "#94D2BD", "#E9D8A6", "#EE9B00"],
+          doughnut: ["#005F73", "#0A9396", "#94D2BD", "#E9D8A6"],
+          stackedBar: ["#005F73", "#0A9396", "#94D2BD", "#E9D8A6"],
+          kpiBefore: "#E76F51",
+          kpiAfter: "#2A9D8F",
+        };
+
+        const wrapLabel = (str, maxWidth) => {
+          if (str.length <= maxWidth) return str;
+          const words = str.split(" ");
+          let lines = [];
+          let currentLine = "";
+          words.forEach((word) => {
+            if ((currentLine + " " + word).trim().length > maxWidth) {
+              lines.push(currentLine.trim());
+              currentLine = word;
+            } else {
+              currentLine = (currentLine + " " + word).trim();
+            }
+          });
+          if (currentLine) lines.push(currentLine.trim());
+          return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+          const item = tooltipItems[0];
+          let label = item.chart.data.labels[item.dataIndex];
+          return Array.isArray(label) ? label.join(" ") : label;
+        };
+
+        function typeWriter(element, text, onComplete) {
+          let i = 0;
+          element.innerHTML =
+            '<span class="gemini-output"></span><span class="typing-cursor"></span>';
+          const outputSpan = element.querySelector(".gemini-output");
+          const cursorSpan = element.querySelector(".typing-cursor");
+
+          function type() {
+            if (i < text.length) {
+              outputSpan.innerHTML += text.charAt(i);
+              i++;
+              setTimeout(type, 20);
+            } else {
+              cursorSpan.remove();
+              if (onComplete) onComplete();
+            }
+          }
+          type();
+        }
+
+        const kpiImprovementData = {
+          labels: [
+            wrapLabel("Customer Satisfaction (CSAT)", 16),
+            wrapLabel("First Contact Resolution (FCR)", 16),
+            wrapLabel("Average Handle Time (AHT) in Sec", 16),
+            wrapLabel("Abandonment Rate", 16),
+          ],
+          datasets: [
+            {
+              label: "Before Sprinklr",
+              data: [72, 65, 480, 25],
+              backgroundColor: CHART_COLORS.kpiBefore,
+              borderRadius: 4,
+            },
+            {
+              label: "After Sprinklr",
+              data: [91, 88, 320, 5],
+              backgroundColor: CHART_COLORS.kpiAfter,
+              borderRadius: 4,
+            },
+          ],
+        };
+
+        const getKpiAnalysisBtn = document.getElementById("getKpiAnalysisBtn");
+        const kpiAnalysisResult = document.getElementById("kpiAnalysisResult");
+        const getTrainingScenarioBtn = document.getElementById(
+          "getTrainingScenarioBtn"
+        );
+        const trainingScenarioResult = document.getElementById(
+          "trainingScenarioResult"
+        );
+
+        async function callGeminiApi(prompt, button, resultDiv) {
+          button.disabled = true;
+          resultDiv.style.display = "block";
+          resultDiv.innerHTML = `<div class="loader-container"><div class="loader"></div></div>`;
+
+          const apiKey = "AIzaSyBGWuZtzCCOZvBULqwmiGB8-HtJpsg2EOw";
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+          const payload = { contents: [{ parts: [{ text: prompt }] }] };
+
+          try {
+            const response = await fetch(apiUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+
+            if (!response.ok)
+              throw new Error(
+                `API call failed with status: ${response.status}`
+              );
+
+            const result = await response.json();
+            const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+            if (text) {
+              typeWriter(resultDiv, text, () => {
+                button.disabled = false;
+              });
+            } else {
+              resultDiv.innerHTML =
+                '<p class="text-corp-destructive">Could not extract text from the API response.</p>';
+              button.disabled = false;
+            }
+          } catch (error) {
+            console.error("Error calling Gemini API:", error);
+            resultDiv.innerHTML = `<p class="text-corp-destructive">An error occurred: ${error.message}</p>`;
+            button.disabled = false;
+          }
+        }
+
+        getKpiAnalysisBtn.addEventListener("click", () => {
+          const beforeData = kpiImprovementData.datasets[0];
+          const afterData = kpiImprovementData.datasets[1];
+          let dataString = kpiImprovementData.labels
+            .map((label, index) => {
+              const labelText = Array.isArray(label) ? label.join(" ") : label;
+              return `${labelText}: From ${beforeData.data[index]} to ${afterData.data[index]}`;
+            })
+            .join("; ");
+          const prompt = `You are a customer service operations analyst. Based on the following Key Performance Indicator (KPI) data showing performance before and after implementing a new platform, provide a concise, single-paragraph analysis. Highlight the key improvements and suggest one area to focus on for continued growth. The data is as follows: ${dataString}.`;
+          callGeminiApi(prompt, getKpiAnalysisBtn, kpiAnalysisResult);
+        });
+
+        getTrainingScenarioBtn.addEventListener("click", () => {
+          const agentRole = document.getElementById("agentRole").value;
+          const customerIssue = document.getElementById("customerIssue").value;
+          if (!customerIssue.trim()) {
+            alert("Please enter a customer issue.");
+            return;
+          }
+          const prompt = `You are a contact center training manager for an eco-friendly e-commerce company called EcoMart. Create a brief, realistic role-playing script between a customer and a ${agentRole}. The customer's issue is: "${customerIssue}". The script should demonstrate empathy, effective problem-solving, and adherence to company values. Format it clearly with 'Customer:' and 'Agent:' labels.`;
+          callGeminiApi(prompt, getTrainingScenarioBtn, trainingScenarioResult);
+        });
+
+        const sharedChartOptions = {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "top" },
+            tooltip: { callbacks: { title: tooltipTitleCallback } },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: "#DEE2E6" },
+              ticks: { color: "#6C757D" },
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: "#6C757D" },
+            },
+          },
+        };
+
+        const requirementsData = {
+          labels: [
+            "Workshops",
+            "F2F Meetings",
+            "Phone Calls",
+            "Documentation",
+            "Emails",
+          ],
+          datasets: [
+            {
+              label: "Effectiveness Score",
+              data: [95, 85, 70, 60, 40],
+              backgroundColor: CHART_COLORS.bar,
+              borderColor: "#FFFFFF",
+              borderWidth: 2,
+              borderRadius: 4,
+            },
+          ],
+        };
+        new Chart(document.getElementById("requirementsChart"), {
+          type: "bar",
+          data: requirementsData,
+          options: { ...sharedChartOptions, indexAxis: "y" },
+        });
+
+        new Chart(document.getElementById("kpiImprovementChart"), {
+          type: "bar",
+          data: kpiImprovementData,
+          options: {
+            ...sharedChartOptions,
+            scales: {
+              ...sharedChartOptions.scales,
+              x: {
+                ...sharedChartOptions.scales.x,
+                grid: { display: true, color: "#DEE2E6" },
+              },
+            },
+          },
+        });
+
+        const channelVolumeData = {
+          labels: ["Email", "Voice Calls", "Live Chat", "Social Media"],
+          datasets: [
+            {
+              label: "Inquiry Volume",
+              data: [45, 30, 15, 10],
+              backgroundColor: CHART_COLORS.doughnut,
+              hoverOffset: 8,
+              borderColor: "#FFFFFF",
+              borderWidth: 2,
+            },
+          ],
+        };
+        new Chart(document.getElementById("channelVolumeChart"), {
+          type: "doughnut",
+          data: channelVolumeData,
+          options: { ...sharedChartOptions, scales: {} },
+        });
+
+        const teamStructureData = {
+          labels: ["Agent Roles"],
+          datasets: [
+            {
+              label: "Tier 1 Support Agents",
+              data: [60],
+              backgroundColor: CHART_COLORS.stackedBar[0],
+              borderRadius: 4,
+            },
+            {
+              label: "Tier 2 Escalation Specialists",
+              data: [25],
+              backgroundColor: CHART_COLORS.stackedBar[1],
+              borderRadius: 4,
+            },
+            {
+              label: "Team Leads & Supervisors",
+              data: [10],
+              backgroundColor: CHART_COLORS.stackedBar[2],
+              borderRadius: 4,
+            },
+            {
+              label: "QA & Training",
+              data: [5],
+              backgroundColor: CHART_COLORS.stackedBar[3],
+              borderRadius: 4,
+            },
+          ],
+        };
+        new Chart(document.getElementById("teamStructureChart"), {
+          type: "bar",
+          data: teamStructureData,
+          options: {
+            ...sharedChartOptions,
+            indexAxis: "y",
+            scales: {
+              x: {
+                stacked: true,
+                ticks: { color: "#6C757D", callback: (value) => value + "%" },
+              },
+              y: { stacked: true, grid: { display: false } },
+            },
+            plugins: {
+              tooltip: {
+                callbacks: {
+                  title: tooltipTitleCallback,
+                  label: (context) =>
+                    `${context.dataset.label}: ${context.raw}%`,
+                },
+              },
+            },
+          },
+        });
+
+        const tabs = document.querySelectorAll(".tab-button");
+        const tabPanes = document.querySelectorAll(".tab-pane");
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            tabs.forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+
+            const targetId = tab.getAttribute("data-tab");
+            tabPanes.forEach((pane) => {
+              pane.classList.add("hidden", "opacity-0");
+              pane.classList.remove("active");
+            });
+
+            const targetPane = document.getElementById(targetId);
+            targetPane.classList.remove("hidden");
+            setTimeout(() => {
+              targetPane.classList.remove("opacity-0");
+              targetPane.classList.add("active");
+            }, 50);
+          });
+        });
+
+        const accordionItems = document.querySelectorAll(".accordion-item");
+        accordionItems.forEach((item) => {
+          const header = item.querySelector(".accordion-header");
+          const content = item.querySelector(".accordion-content");
+          const icon = header.querySelector("svg");
+
+          header.addEventListener("click", () => {
+            const isOpen =
+              content.style.maxHeight && content.style.maxHeight !== "0px";
+
+            if (isOpen) {
+              content.style.maxHeight = "0px";
+              icon.classList.remove("rotate-180");
+            } else {
+              content.style.maxHeight = content.scrollHeight + "px";
+              icon.classList.add("rotate-180");
+            }
+          });
+        });
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        const elementsToAnimate = document.querySelectorAll(".fade-in-up");
+        elementsToAnimate.forEach((el) => observer.observe(el));
+      });
+    </script>
+  </body>
+</html>
